@@ -5,9 +5,11 @@ A practical cybersecurity learning journey covering fundamentals, web security, 
 
 ---
 
+
 ## 📚 Table of Contents
 
 1. [Road Map](#1-road-map)
+
 2. [Cybersecurity Fundamentals](#2-cybersecurity-fundamentals)
    - [HTTPS and TLS](#https-and-tls)
    - [Sessions](#sessions)
@@ -22,8 +24,26 @@ A practical cybersecurity learning journey covering fundamentals, web security, 
      - [8. Software or Data Integrity Failures](#8-software-or-data-integrity-failures)
      - [9. Logging and Alerting Failures](#9-logging-and-alerting-failures)
      - [10. Mishandling of Exceptional Conditions](#10-mishandling-of-exceptional-conditions)
+
 3. [API Security](#3-api-security)
    - [Cross-Site Scripting (XSS)](#cross-site-scripting-xss)
+   - [SQL Injection](#sql-injection)
+   - [CSRF](#csrf)
+   - [Broken Access Control](#broken-access-control)
+   - [API Authentication and Authorization](#api-authentication-and-authorization)
+
+4. [Application Security Tools](#4-application-security-tools)
+   - [Burp Suite](#burp-suite)
+   - [Postman](#postman)
+   - [OWASP ZAP](#owasp-zap)
+   - [Semgrep](#semgrep)
+
+5. [AI Security](#5-ai-security)
+   - [Prompt Injection](#prompt-injection)
+   - [AI Agent Security](#ai-agent-security)
+   - [RAG Security](#rag-security)
+   - [Data Leakage](#data-leakage)
+   - [MCP Security](#mcp-security)
 
 ---
 
