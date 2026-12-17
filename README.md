@@ -23,7 +23,7 @@ A practical cybersecurity learning journey covering fundamentals, web security, 
      - [9. Logging and Alerting Failures](#9-logging-and-alerting-failures)
      - [10. Mishandling of Exceptional Conditions](#10-mishandling-of-exceptional-conditions)
 3. [API Security](#api-security)
-   - [Cross-Site Scripting (XSS)](#cross-site-scripting-(XSS))
+   - [Cross-Site Scripting (XSS)](#cross-site-scripting-xss)
 
 ---
 
