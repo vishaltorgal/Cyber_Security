@@ -23,7 +23,7 @@ A practical cybersecurity learning journey covering fundamentals, web security, 
      - [9. Logging and Alerting Failures](#9-logging-and-alerting-failures)
      - [10. Mishandling of Exceptional Conditions](#10-mishandling-of-exceptional-conditions)
 3. [API Security](#api-security)
-4. [XSS Attacks](#xss-attacks)
+   - [Cross-Site Scripting (XSS)](#cross-site-scripting-(XSS))
 
 ---
 
@@ -403,19 +403,294 @@ When an API fails, the application accidentally allows access instead of denying
 
 # 3. API Security
 
-*Content to be added.*
+## Cross-Site Scripting (XSS)
+
+XSS is one of the most important web security vulnerabilities for frontend developers.
+
+**Simple meaning:** XSS happens when an attacker manages to inject malicious JavaScript into a website, and that JavaScript executes in another user's browser.
 
 ---
 
-# 4. XSS Attacks
+## 4.1 Normal Application Without XSS
 
-*Content to be added.*
+Imagine you build a comments application.
+
+A user enters:
+
+```text
+Hello everyone!
+```
+
+Your application displays:
+
+```text
+Hello everyone!
+```
+
+Everything is fine.
+
+But what if someone enters malicious HTML?
+
+```html
+<script>alert("Your account is hacked!")</script>
+```
+
+If your application executes this as HTML instead of displaying it as text, the browser may run the JavaScript.
+
+This is an example of Cross-Site Scripting (XSS).
 
 ---
 
-## Learning Notes
+## 4.2 How Can XSS Happen in React?
 
-- Understand how each vulnerability works.
-- Practise both vulnerable and secure implementations.
-- Use React, JavaScript and Python for practical exercises.
-- Focus on understanding attacks and prevention techniques.
+React protects you automatically when rendering values through JSX.
+
+However, some features can bypass this protection.
+
+### Safe: React Escapes User Input
+
+```jsx
+function Comment({ comment }) {
+  return <p>{comment}</p>;
+}
+```
+
+If someone writes:
+
+```html
+<script>alert("hacked")</script>
+```
+
+React displays it as plain text on the screen.
+
+**Result:** JavaScript does not execute.
+
+### Unsafe: Using dangerouslySetInnerHTML
+
+```jsx
+function Comment({ comment }) {
+  return (
+    <p dangerouslySetInnerHTML={{ __html: comment }} />
+  );
+}
+```
+
+Now React treats the comment as HTML.
+
+If the HTML contains malicious elements or event handlers, the browser may execute JavaScript.
+
+**Result:** XSS vulnerability.
+
+### How to Fix It
+
+If you need to render user-provided HTML, sanitize it first using DOMPurify.
+
+Install:
+
+```bash
+npm install dompurify
+```
+
+Secure implementation:
+
+```jsx
+import DOMPurify from "dompurify";
+
+function Comment({ comment }) {
+  return (
+    <p
+      dangerouslySetInnerHTML={{
+        __html: DOMPurify.sanitize(comment)
+      }}
+    />
+  );
+}
+```
+
+**Remember:**
+- Use `{comment}` for normal text rendering.
+- Avoid `dangerouslySetInnerHTML` with raw user input.
+- If HTML rendering is required, sanitize it using DOMPurify.
+
+---
+
+## 4.3 XSS Through User-Supplied Links
+
+React renders link text safely, but it does not automatically block dangerous URL protocols such as `javascript:`.
+
+If a user submits a URL like:
+
+```text
+javascript:alert("hacked")
+```
+
+Clicking the link can execute JavaScript.
+
+### Vulnerable Code
+
+```jsx
+function ProfileLink({ link }) {
+  return <a href={link}>Visit website</a>;
+}
+```
+
+### Secure Code
+
+Validate the URL before using it.
+
+```jsx
+function ProfileLink({ link }) {
+  function getSafeUrl(value) {
+    try {
+      const url = new URL(value);
+
+      if (
+        url.protocol === "https:" ||
+        url.protocol === "http:"
+      ) {
+        return url.href;
+      }
+
+      return "#";
+    } catch {
+      return "#";
+    }
+  }
+
+  const safeUrl = getSafeUrl(link);
+
+  return (
+    <a href={safeUrl}>
+      Visit website
+    </a>
+  );
+}
+```
+
+**Rule:** Never blindly trust user-supplied URLs. Allow only the protocols your application actually needs.
+
+---
+
+## 4.4 Practical React Example: Vulnerable vs Secure XSS
+
+This example demonstrates three approaches:
+
+1. Insecure: Raw HTML rendering.
+2. Secure: Normal React JSX rendering.
+3. Secure: Sanitized HTML rendering using DOMPurify.
+
+### Complete React Code
+
+```jsx
+import { useState } from "react";
+import DOMPurify from "dompurify";
+
+// ❌ INSECURE: Raw user input is rendered as HTML
+function InsecureComment({ comment }) {
+  return (
+    <div
+      dangerouslySetInnerHTML={{
+        __html: comment
+      }}
+    />
+  );
+}
+
+// ✅ SECURE OPTION 1: React escapes input automatically
+function SecureComment({ comment }) {
+  return <div>{comment}</div>;
+}
+
+// ✅ SECURE OPTION 2: Sanitize HTML before rendering
+function SanitizedComment({ comment }) {
+  return (
+    <div
+      dangerouslySetInnerHTML={{
+        __html: DOMPurify.sanitize(comment)
+      }}
+    />
+  );
+}
+
+export default function App() {
+  // Pretend this came from a user
+  const [comment, setComment] = useState(
+    `Nice post! <img src="x" onerror="alert('hacked')">`
+  );
+
+  return (
+    <div style={{ padding: 20 }}>
+      <input
+        style={{ width: "100%" }}
+        value={comment}
+        onChange={(e) => setComment(e.target.value)}
+      />
+
+      <h3>❌ Insecure: Raw HTML</h3>
+      <InsecureComment comment={comment} />
+
+      <h3>✅ Secure: Plain Text</h3>
+      <SecureComment comment={comment} />
+
+      <h3>✅ Secure: Sanitized HTML</h3>
+      <SanitizedComment comment={comment} />
+    </div>
+  );
+}
+```
+
+### Expected Behaviour
+
+| Implementation | Behaviour |
+|---|---|
+| InsecureComment | Malicious HTML can execute |
+| SecureComment | Displays input as plain text |
+| SanitizedComment | Removes unsafe HTML while preserving allowed formatting |
+
+**Note:** Test only in a local development environment. The vulnerable example is intentionally unsafe and should never be used with real user input.
+
+---
+
+## 4.5 How to Prevent XSS in React
+
+1. Prefer normal JSX rendering: `{userInput}`.
+2. Avoid using `dangerouslySetInnerHTML` with untrusted input.
+3. Use DOMPurify when HTML rendering is required.
+4. Validate user-supplied URLs and allow only safe protocols.
+5. Avoid unsafe direct DOM manipulation using `innerHTML`.
+6. Implement Content Security Policy (CSP) as an additional security layer.
+7. Keep React and third-party dependencies updated.
+
+---
+
+## 4.6 Important Interview Points
+
+**Q1. Does React prevent XSS automatically?**
+
+Yes. React escapes values rendered through JSX by default. However, unsafe HTML rendering and other unsafe browser APIs can introduce XSS.
+
+**Q2. What is dangerouslySetInnerHTML?**
+
+It is a React property that allows developers to insert raw HTML into the DOM. Using untrusted HTML without sanitization can cause XSS.
+
+**Q3. What is DOMPurify?**
+
+DOMPurify is a library that sanitizes HTML by removing dangerous elements and attributes before rendering.
+
+**Q4. What is CSP?**
+
+Content Security Policy is a browser security mechanism that restricts which resources and scripts a page is allowed to load or execute.
+
+**Q5. What is the safest way to display user input in React?**
+
+Use normal JSX rendering:
+
+```jsx
+<div>{userInput}</div>
+```
+
+React automatically escapes the input instead of treating it as executable HTML.
+
+---
+
+
