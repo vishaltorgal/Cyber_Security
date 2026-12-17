@@ -22,7 +22,7 @@ A practical cybersecurity learning journey covering fundamentals, web security, 
      - [8. Software or Data Integrity Failures](#8-software-or-data-integrity-failures)
      - [9. Logging and Alerting Failures](#9-logging-and-alerting-failures)
      - [10. Mishandling of Exceptional Conditions](#10-mishandling-of-exceptional-conditions)
-3. [API Security](#api-security)
+3. [API Security](#3-api-security)
    - [Cross-Site Scripting (XSS)](#cross-site-scripting-xss)
 
 ---
