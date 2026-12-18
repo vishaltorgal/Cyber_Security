@@ -713,4 +713,62 @@ React automatically escapes the input instead of treating it as executable HTML.
 
 ---
 
+## SQL Injection
 
+**SQL Injection** happens when an attacker enters malicious SQL code into an input field to manipulate a database query.
+
+### 1. Normal Login (Without Attack)
+Imagine you have a login page.
+
+Username: vishal
+
+Password: 12345
+
+Your application creates this SQL query: 
+```jsx
+SELECT * FROM users
+WHERE username = 'vishal'
+AND password = '12345';
+```
+
+The database checks the username and password and allows login if they match.
+
+
+### 2. SQL Injection Attack
+An attacker enters this instead of a normal username:
+
+```jsx
+' OR '1'='1
+```
+
+If your application directly joins user input into SQL, the resulting query might be:
+
+```jsx
+SELECT * FROM users
+WHERE username = '' OR '1'='1'
+AND password = 'anything';
+```
+
+'1'='1' is always TRUE.
+
+This can manipulate the login query and potentially allow unauthorised access.
+
+
+### 3. How to Prevent SQL Injection
+Use Parameterized Queries instead of directly joining user input into SQL.
+
+```jsx
+const username = req.body.username;
+
+db.query(
+  "SELECT * FROM users WHERE username = ?",
+  [username]
+);
+```
+
+Now the database treats user input as data, not SQL commands.
+
+***Remember:*** Never directly insert user input into SQL queries. Always use parameterized queries.
+
+
+## CSRF
