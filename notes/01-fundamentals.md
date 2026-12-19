@@ -4,6 +4,24 @@ These notes start with how a browser and server communicate. Read the topics in 
 
 > **Lab rule:** Run examples only on your own machine or in a lab where you have permission. Use sample data only.
 
+## Table of Contents
+
+- [1. Networking basics: client, server, IP address and port](#1-networking-basics-client-server-ip-address-and-port)
+- [2. HTTP requests, responses, headers and methods](#2-http-requests-responses-headers-and-methods)
+- [3. HTTPS and TLS](#3-https-and-tls)
+- [4. DNS](#4-dns)
+- [5. TCP/IP](#5-tcpip)
+- [6. Cookies and sessions](#6-cookies-and-sessions)
+- [7. HttpOnly, Secure and SameSite cookie attributes](#7-httponly-secure-and-samesite-cookie-attributes)
+- [8. Same-Origin Policy (SOP)](#8-same-origin-policy-sop)
+- [9. CORS and preflight requests](#9-cors-and-preflight-requests)
+- [10. Input validation](#10-input-validation)
+- [11. Output encoding](#11-output-encoding)
+- [Beginner self-check](#beginner-self-check)
+- [Quick revision](#quick-revision)
+
+---
+
 ## 1. Networking basics: client, server, IP address and port
 
 ### 1. Simple explanation
