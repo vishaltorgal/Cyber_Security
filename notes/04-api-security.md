@@ -1,5 +1,20 @@
 # 04 — API Security
 
+## Table of Contents
+
+- [1. OWASP API Security Top 10](#1-owasp-api-security-top-10)
+- [2. API authentication](#2-api-authentication)
+- [3. API authorization](#3-api-authorization)
+- [4. Broken Object Level Authorization (BOLA)](#4-broken-object-level-authorization-bola)
+- [5. Broken Function Level Authorization (BFLA)](#5-broken-function-level-authorization-bfla)
+- [6. Rate limiting and resource consumption](#6-rate-limiting-and-resource-consumption)
+- [7. API input validation](#7-api-input-validation)
+- [8. Mass assignment / object property authorization](#8-mass-assignment-object-property-authorization)
+- [9. GraphQL security](#9-graphql-security)
+- [10. API gateway security](#10-api-gateway-security)
+- [11. API security testing](#11-api-security-testing)
+- [Beginner self-check](#beginner-self-check)
+
 An API is a doorway to application data and business actions. A secure API must check identity, permissions, input, resource usage and the safety of connected services.
 
 ## 1. OWASP API Security Top 10
