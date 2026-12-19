@@ -1,5 +1,18 @@
 # 10 — Hands-on Security Projects
 
+## Table of Contents
+
+- [1. Secure React application](#1-secure-react-application)
+- [2. JWT authentication system](#2-jwt-authentication-system)
+- [3. CSRF protection implementation](#3-csrf-protection-implementation)
+- [4. API security testing lab](#4-api-security-testing-lab)
+- [5. SSRF prevention lab](#5-ssrf-prevention-lab)
+- [6. Secure file upload system](#6-secure-file-upload-system)
+- [7. Threat modelling exercise](#7-threat-modelling-exercise)
+- [8. CI/CD security pipeline](#8-cicd-security-pipeline)
+- [9. Azure security implementation](#9-azure-security-implementation)
+- [10. AI agent security lab](#10-ai-agent-security-lab)
+
 Build these projects in your own local environment. Use fake users, fake records and test credentials. Do not deploy intentionally vulnerable versions publicly.
 
 Each project has a learning goal, a deliberately weak starting pattern, a secure target and a test checklist.
