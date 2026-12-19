@@ -1,5 +1,16 @@
 # 05 — Backend and Infrastructure Security
 
+## Table of Contents
+
+- [1. Node.js security](#1-nodejs-security)
+- [2. Express.js security](#2-expressjs-security)
+- [3. Database security](#3-database-security)
+- [4. Secrets management](#4-secrets-management)
+- [5. Encryption and hashing](#5-encryption-and-hashing)
+- [6. File and storage security](#6-file-and-storage-security)
+- [7. Logging and monitoring](#7-logging-and-monitoring)
+- [Beginner self-check](#beginner-self-check)
+
 Backend security focuses on the code and services that process requests, store data and communicate with other systems. These examples use Node.js and Express.
 
 ## 1. Node.js security
