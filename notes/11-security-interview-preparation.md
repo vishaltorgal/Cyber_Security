@@ -1,5 +1,16 @@
 # 11 — Security Interview Preparation
 
+## Table of Contents
+
+- [1. Application security questions](#1-application-security-questions)
+- [2. Web security scenarios](#2-web-security-scenarios)
+- [3. API security questions](#3-api-security-questions)
+- [4. Cloud security questions](#4-cloud-security-questions)
+- [5. Secure code review exercises](#5-secure-code-review-exercises)
+- [6. Practical security assessments](#6-practical-security-assessments)
+- [Beginner interview practice](#beginner-interview-practice)
+- [Answer framework](#answer-framework)
+
 Use these notes to practise explaining a vulnerability in plain language, finding the unsafe code, showing the fix and describing how you would prove the fix works.
 
 ## 1. Application security questions
