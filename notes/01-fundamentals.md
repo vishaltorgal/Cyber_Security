@@ -3,12 +3,11 @@
 ## Table of Contents
 
 - [1. HTTPS and TLS](#1-https-and-tls)
-- [2. Sessions](#2-sessions)
-- [3. HttpOnly, Secure and SameSite cookie attributes](#3-httponly-secure-and-samesite-cookie-attributes)
-- [4. Same-Origin Policy (SOP)](#4-same-origin-policy-sop)
-- [5. CORS and preflight requests](#5-cors-and-preflight-requests)
-- [6. Input validation](#6-input-validation)
-- [7. Output encoding](#7-output-encoding)
+- [2. Sessions, HttpOnly, Secure and SameSite cookie attributes](#2-sessions-httponly-secure-and-samesite-cookie-attributes)
+- [3. Same-Origin Policy (SOP)](#4-same-origin-policy-sop)
+- [4. CORS and preflight requests](#5-cors-and-preflight-requests)
+- [5. Input validation](#6-input-validation)
+- [6. Output encoding](#7-output-encoding)
 - [Beginner self-check](#beginner-self-check)
 - [Quick revision](#quick-revision)
 
@@ -61,7 +60,7 @@ await fetch("https://example.test/api/login", {
 
 ---
 
-## 2. Sessions
+## 2. Sessions, HttpOnly, Secure and SameSite cookie attributes
 
 ### 1. Simple explanation
 
@@ -157,50 +156,7 @@ Set-Cookie: sessionId=abc123; HttpOnly; Secure; SameSite=Strict
 ```
 ---
 
-## 3. HttpOnly, Secure and SameSite cookie attributes
-
-### 1. Simple explanation
-
-These are cookie attributes. They do different jobs:
-
-- **HttpOnly:** prevents JavaScript from reading the cookie through `document.cookie`.
-- **Secure:** tells the browser to send the cookie only over HTTPS.
-- **SameSite:** controls when the browser sends the cookie in cross-site contexts.
-
-HttpOnly is not encryption. The browser can still attach an HttpOnly cookie to an eligible request.
-
-### 2. Vulnerable code
-
-```javascript
-// Intentionally weak: JavaScript can read this cookie,
-// and it lacks Secure and SameSite settings.
-res.cookie("session_id", sessionId);
-```
-
-### 3. Secure code
-
-```javascript
-res.cookie("__Host-session", sessionId, {
-  httpOnly: true,
-  secure: true,
-  sameSite: "lax",
-  path: "/"
-});
-```
-
-Choose SameSite deliberately. `Strict`, `Lax` and `None` have different effects. Cross-site cookie use with `SameSite=None` requires `Secure` and may still be restricted by browser privacy settings. SameSite is defence in depth, not a replacement for a CSRF strategy.
-
-### 4. How to test the fix
-
-1. Inspect the cookie in browser developer tools.
-2. Confirm the attributes are present.
-3. Check that JavaScript cannot read the HttpOnly cookie.
-4. Confirm an eligible same-site API request still includes it.
-5. Test your actual cross-site login/SSO flow before choosing Strict or Lax.
-
----
-
-## 4. Same-Origin Policy (SOP)
+## 3. Same-Origin Policy (SOP)
 
 ### 1. Simple explanation
 
