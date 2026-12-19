@@ -17,8 +17,6 @@
 - [13. Infrastructure as Code (IaC) security](#13-infrastructure-as-code-iac-security)
 - [Beginner self-check](#beginner-self-check)
 
-Secure SDLC means building security into the whole software lifecycle: planning, design, coding, testing, deployment and maintenance.
-
 ## 1. Secure Software Development Lifecycle (SSDLC)
 
 ### 1. Simple explanation
