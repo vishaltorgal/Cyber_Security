@@ -154,6 +154,12 @@ curl -I https://example.com
 ```javascript
 Set-Cookie: sessionId=abc123; HttpOnly; Secure; SameSite=Strict
 ```
+
+**Remember**
+- ***HttpOnly*** → Protects cookies from JavaScript access.
+- ***Secure*** → Protects cookies from being sent over HTTP.
+- ***SameSite*** → Helps prevent CSRF attacks.
+  
 ---
 
 ## 3. Same-Origin Policy (SOP)
