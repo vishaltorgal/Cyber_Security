@@ -2,6 +2,21 @@
 
 This section explains common vulnerabilities in web applications. The examples are designed for local learning and use fake data only.
 
+## Table of Contents
+
+- [1. Cross-Site Scripting (XSS)](#1-cross-site-scripting-xss)
+- [2. Cross-Site Request Forgery (CSRF)](#2-cross-site-request-forgery-csrf)
+- [3. SQL and NoSQL injection](#3-sql-and-nosql-injection)
+- [4. Server-Side Request Forgery (SSRF)](#4-server-side-request-forgery-ssrf)
+- [5. File upload security](#5-file-upload-security)
+- [6. Path traversal](#6-path-traversal)
+- [7. Open redirect](#7-open-redirect)
+- [8. Clickjacking](#8-clickjacking)
+- [9. Security headers and Content Security Policy (CSP)](#9-security-headers-and-content-security-policy-csp)
+- [Beginner self-check](#beginner-self-check)
+
+---
+
 ## 1. Cross-Site Scripting (XSS)
 
 ### 1. Simple explanation
