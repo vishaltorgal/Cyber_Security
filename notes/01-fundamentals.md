@@ -1,9 +1,5 @@
 # 01 — Cybersecurity Fundamentals
 
-These notes start with how a browser and server communicate. Read the topics in order. The examples are intentionally small.
-
-> **Lab rule:** Run examples only on your own machine or in a lab where you have permission. Use sample data only.
-
 ## Table of Contents
 
 - [1. Networking basics: client, server, IP address and port](#1-networking-basics-client-server-ip-address-and-port)
@@ -20,7 +16,9 @@ These notes start with how a browser and server communicate. Read the topics in 
 - [Beginner self-check](#beginner-self-check)
 - [Quick revision](#quick-revision)
 
----
+These notes start with how a browser and server communicate. Read the topics in order. The examples are intentionally small.
+
+> **Lab rule:** Run examples only on your own machine or in a lab where you have permission. Use sample data only.
 
 ## 1. Networking basics: client, server, IP address and port
 
