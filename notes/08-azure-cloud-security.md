@@ -1,5 +1,18 @@
 # 08 — Azure Cloud Security
 
+## Table of Contents
+
+- [1. Microsoft Entra ID](#1-microsoft-entra-id)
+- [2. Azure RBAC](#2-azure-rbac)
+- [3. Managed identities](#3-managed-identities)
+- [4. Azure Key Vault](#4-azure-key-vault)
+- [5. Private Endpoints](#5-private-endpoints)
+- [6. Azure API Management](#6-azure-api-management)
+- [7. Microsoft Defender for Cloud](#7-microsoft-defender-for-cloud)
+- [8. Azure networking security](#8-azure-networking-security)
+- [9. Logging and monitoring in Azure](#9-logging-and-monitoring-in-azure)
+- [Beginner self-check](#beginner-self-check)
+
 These notes introduce Microsoft Azure security concepts. Use a separate development subscription where possible, set spending alerts and delete test resources when finished.
 
 ## 1. Microsoft Entra ID
