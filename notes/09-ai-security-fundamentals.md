@@ -1,5 +1,20 @@
 # 09 — AI Security Fundamentals
 
+## Table of Contents
+
+- [1. LLM security basics](#1-llm-security-basics)
+- [2. OWASP GenAI LLM Top 10](#2-owasp-genai-llm-top-10)
+- [3. Prompt injection](#3-prompt-injection)
+- [4. RAG security](#4-rag-security)
+- [5. RAG data leakage and document permissions](#5-rag-data-leakage-and-document-permissions)
+- [6. AI agent security](#6-ai-agent-security)
+- [7. AI agent tool permissions](#7-ai-agent-tool-permissions)
+- [8. Insecure AI output handling](#8-insecure-ai-output-handling)
+- [9. MCP security](#9-mcp-security)
+- [10. AI red teaming](#10-ai-red-teaming)
+- [Beginner self-check](#beginner-self-check)
+- [References](#references)
+
 AI security protects the model, application, data, tools and surrounding infrastructure. An AI assistant is not automatically a trusted decision-maker. Treat user input, retrieved documents and model output as untrusted.
 
 > Current reference: OWASP published the **GenAI LLM Top 10 2026**. Its risk categories and examples evolve, so check the official project before using this list in a formal assessment: https://genai.owasp.org/top-10-for-llm-applications-2026/
