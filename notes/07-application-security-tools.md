@@ -11,8 +11,6 @@
 - [7. GitHub Advanced Security](#7-github-advanced-security)
 - [Beginner self-check](#beginner-self-check)
 
-Tools help you find issues. They do not decide by themselves whether an application is secure. Always confirm findings, understand the impact and retest after fixes.
-
 ## 1. Burp Suite
 
 ### 1. Simple explanation
