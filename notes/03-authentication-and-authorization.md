@@ -1,5 +1,18 @@
 # 03 — Authentication and Authorization
 
+## Table of Contents
+
+- [1. Authentication vs authorization](#1-authentication-vs-authorization)
+- [2. Session-based authentication](#2-session-based-authentication)
+- [3. JSON Web Tokens (JWT)](#3-json-web-tokens-jwt)
+- [4. OAuth 2.0](#4-oauth-20)
+- [5. OpenID Connect (OIDC)](#5-openid-connect-oidc)
+- [6. Multi-Factor Authentication (MFA)](#6-multi-factor-authentication-mfa)
+- [7. Password hashing](#7-password-hashing)
+- [8. RBAC and ABAC](#8-rbac-and-abac)
+- [9. Session hijacking](#9-session-hijacking)
+- [10. Account takeover prevention](#10-account-takeover-prevention)
+
 ## 1. Authentication vs authorization
 
 ### 1. Simple explanation
