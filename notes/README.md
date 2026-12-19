@@ -17,21 +17,26 @@ For topics that are not caused by application code (for example DNS or TLS), the
 
 - [01 — Cybersecurity Fundamentals](01-fundamentals.md)
 - [02 — Web Application Security](02-web-application-security.md)
+- [OWASP Top 10 — 2025 Edition](owasp-top-10-2025.md)
 
-## Upcoming sections
+## Complete roadmap
 
-The full roadmap will be documented in the same format:
+3. [Authentication and Authorization](03-authentication-and-authorization.md)
+4. [API Security](04-api-security.md) — OWASP API Security Top 10 is labelled as the 2023 edition.
+5. [Backend and Infrastructure Security](05-backend-and-infrastructure-security.md)
+6. [Secure SDLC and DevSecOps](06-secure-sdlc-and-devsecops.md)
+7. [Application Security Tools](07-application-security-tools.md)
+8. [Azure Cloud Security](08-azure-cloud-security.md)
+9. [AI Security Fundamentals](09-ai-security-fundamentals.md) — includes the OWASP GenAI LLM Top 10 2026 reference.
+10. [Hands-on Security Projects](10-hands-on-projects.md)
+11. [Security Interview Preparation](11-security-interview-preparation.md)
+12. [Certifications and Career Development](12-career-development.md)
 
-3. Authentication and Authorization
-4. API Security
-5. Backend and Infrastructure Security
-6. Secure SDLC and DevSecOps
-7. Application Security Tools
-8. Azure Cloud Security
-9. AI Security Fundamentals
-10. Hands-on Security Projects
-11. Security Interview Preparation
-12. Certifications and Career Development
+## Versioned security references
+
+- [OWASP Web Application Top 10 — 2025](owasp-top-10-2025.md)
+- API Security Top 10 — 2023: https://owasp.org/projects/api-security-project
+- OWASP GenAI LLM Top 10 — 2026: https://genai.owasp.org/top-10-for-llm-applications-2026/
 
 ## Safety and testing
 
