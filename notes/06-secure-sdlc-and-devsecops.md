@@ -1,5 +1,22 @@
 # 06 — Secure SDLC and DevSecOps
 
+## Table of Contents
+
+- [1. Secure Software Development Lifecycle (SSDLC)](#1-secure-software-development-lifecycle-ssdlc)
+- [2. Threat modelling](#2-threat-modelling)
+- [3. Security requirements](#3-security-requirements)
+- [4. Secure code review](#4-secure-code-review)
+- [5. CI/CD pipeline security](#5-cicd-pipeline-security)
+- [6. SAST — Static Application Security Testing](#6-sast-—-static-application-security-testing)
+- [7. DAST — Dynamic Application Security Testing](#7-dast-—-dynamic-application-security-testing)
+- [8. SCA — Software Composition Analysis](#8-sca-—-software-composition-analysis)
+- [9. Dependency scanning](#9-dependency-scanning)
+- [10. Secret scanning](#10-secret-scanning)
+- [11. Software supply chain security](#11-software-supply-chain-security)
+- [12. Container security](#12-container-security)
+- [13. Infrastructure as Code (IaC) security](#13-infrastructure-as-code-iac-security)
+- [Beginner self-check](#beginner-self-check)
+
 Secure SDLC means building security into the whole software lifecycle: planning, design, coding, testing, deployment and maintenance.
 
 ## 1. Secure Software Development Lifecycle (SSDLC)
