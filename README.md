@@ -6,6 +6,7 @@ A practical cybersecurity learning journey covering fundamentals, web security, 
 ---
 
 
+
 ## 📚 Table of Contents
 
 1. [Road Map](#1-road-map)
@@ -28,8 +29,12 @@ A practical cybersecurity learning journey covering fundamentals, web security, 
 3. [API Security](#3-api-security)
    - [Cross-Site Scripting (XSS)](#cross-site-scripting-xss)
    - [SQL Injection](#sql-injection)
-   - [CSRF](#csrf)
-   - [Broken Access Control](#broken-access-control)
+   - [Cross-Site Request Forgery (CSRF)](#cross-site-request-forgery-csrf)
+   - [Session Cookie Security](#session-cookie-security)
+     - [HttpOnly, Secure and SameSite Cookies](#httponly-secure-and-samesite-cookies)
+   - [Same-Origin Policy (SOP)](#same-origin-policy-sop)
+   - [CORS and Preflight Requests](#cors-and-preflight-requests)
+   - [Broken Access Control](#broken-access-control-api)
    - [API Authentication and Authorization](#api-authentication-and-authorization)
 
 4. [Application Security Tools](#4-application-security-tools)
@@ -40,10 +45,25 @@ A practical cybersecurity learning journey covering fundamentals, web security, 
 
 5. [AI Security](#5-ai-security)
    - [Prompt Injection](#prompt-injection)
+   - [RAG Data Leakage and Document Permissions](#rag-data-leakage-and-document-permissions)
    - [AI Agent Security](#ai-agent-security)
+   - [AI Agent Tool Permissions](#ai-agent-tool-permissions)
+   - [Insecure AI Output Handling](#insecure-ai-output-handling)
    - [RAG Security](#rag-security)
    - [Data Leakage](#data-leakage)
    - [MCP Security](#mcp-security)
+   - [AI Red Teaming](#ai-red-teaming)
+
+6. [Cloud Security](#6-cloud-security)
+   - [Microsoft Entra ID](#microsoft-entra-id)
+   - [Azure RBAC and Managed Identities](#azure-rbac-and-managed-identities)
+   - [Azure Key Vault](#azure-key-vault)
+   - [Private Endpoints](#private-endpoints)
+   - [Azure API Management](#azure-api-management)
+   - [Microsoft Defender for Cloud](#microsoft-defender-for-cloud)
+   - [Logging and Monitoring](#logging-and-monitoring)
+
+
 
 ---
 
