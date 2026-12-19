@@ -4,10 +4,10 @@
 
 - [1. HTTPS and TLS](#1-https-and-tls)
 - [2. Sessions, HttpOnly, Secure and SameSite cookie attributes](#2-sessions-httponly-secure-and-samesite-cookie-attributes)
-- [3. Same-Origin Policy (SOP)](#4-same-origin-policy-sop)
-- [4. CORS and preflight requests](#5-cors-and-preflight-requests)
-- [5. Input validation](#6-input-validation)
-- [6. Output encoding](#7-output-encoding)
+- [3. Same-Origin Policy (SOP)](#3-same-origin-policy-sop)
+- [4. CORS and preflight requests](#4-cors-and-preflight-requests)
+- [5. Input validation](#5-input-validation)
+- [6. Output encoding](#6-output-encoding)
 - [Beginner self-check](#beginner-self-check)
 - [Quick revision](#quick-revision)
 
@@ -166,46 +166,110 @@ Set-Cookie: sessionId=abc123; HttpOnly; Secure; SameSite=Strict
 
 ### 1. Simple explanation
 
-An **origin** is the combination of:
-- Protocol (http or https)
-- Hostname
-- Port
+**Same-Origin Policy (SOP)** is a browser security rule that prevents one website from accessing sensitive data belonging to another website.
 
-For example, `https://shop.example.test` and `https://api.example.test` are different origins.
+An origin consists of three things:
+1. **Protocol** – http or https
+2. **Domain** – example.com
+3. **Port** – 3000, 443, etc.
 
-The browser's Same-Origin Policy limits how JavaScript from one origin can read data from another origin.
+***All three must match for two URLs to have the same origin.***
 
-Important: SOP does **not** block every cross-origin request from being sent. A form or image can often cause a request to another site even though the page cannot read the response.
+<img width="808" height="309" alt="image" src="https://github.com/user-attachments/assets/909d5608-c48e-47da-a216-645103b2a578" />
+
+**Real-world example:**
+
+Imagine you are logged in to your banking website. You visit a malicious website in another tab.
+
+SOP helps prevent that malicious website's JavaScript from reading sensitive information from your banking website
 
 ### 2. Vulnerable assumption
 
+Imagine your Express backend allows every website to access its API responses.
+
 ```javascript
-// Incorrect security assumption:
-// "The browser has SOP, so this bank transfer request is safe."
-fetch("https://bank.example.test/api/transfer", {
-  method: "POST",
-  credentials: "include",
-  body: JSON.stringify({ amount: 100 })
-});
+const cors = require("cors");
+
+app.use(cors({
+  origin: "*"
+}));
 ```
 
-SOP is not an authorization check and does not stop every kind of cross-site request.
+**Why is this risky?**
+- Any website can make cross-origin requests to your API.
+- Browser JavaScript can read responses that the server allows through CORS.
+- Sensitive API data could be exposed if the API also lacks proper authorization.
+  
+**Important**: CORS is related to SOP. Allowing * does not automatically expose authenticated user data through cookies, because browsers restrict credentialed wildcard CORS responses.
 
 ### 3. Secure approach
 
-Protect sensitive server actions with authentication, authorization, CSRF defences where cookie authentication is used, and appropriate cookie settings. Use CORS only when a different origin genuinely needs browser access to the API.
+Allow only your trusted frontend origin.
 
+```javascript
+const cors = require("cors");
+
+app.use(cors({
+  origin: "https://mywebsite.com",
+  credentials: true
+}));
+```
+
+**Why is this safer?**
+- Only your trusted frontend origin is allowed to read cross-origin responses.
+- Other websites are not granted access through CORS.
+- Credentials are allowed only with a specific origin, not *.
+  
+**Also implement:**
+- Authentication.
+- Authorization.
+- Input validation.
+- Proper CSRF protection when using cookie-based authentication.
+- 
 ### 4. How to test the fix
 
-1. Run two local sites on different ports, for example `http://localhost:3000` and `http://localhost:4000`.
-2. From the first site, use JavaScript to fetch a resource from the second.
-3. Observe that the browser may send a request but JavaScript cannot read the response unless the second server permits it through CORS.
-4. Compare with a same-origin request.
-5. Do not conclude that SOP alone prevents CSRF.
+**Test 1:** Send request from your trusted origin
+```javascript
+curl -I \
+  -H "Origin: https://mywebsite.com" \
+  https://api.example.com/users
+```
+
+Expected response header:
+```javascript
+Access-Control-Allow-Origin: https://mywebsite.com
+```
+
+**Test 2:** Send request from an untrusted origin
+```javascript
+curl -I \
+  -H "Origin: https://evil.com" \
+  https://api.example.com/users
+```
+
+Expected: The response should not contain:
+```javascript
+Access-Control-Allow-Origin: https://evil.com
+```
+
+**Note:** curl does not enforce browser SOP or CORS. It only helps inspect server headers.
+
+**Test 3:** Test in your browser
+1. Open your frontend.
+2. Open Developer Tools → Console.
+3. Try making a request to your API from an untrusted origin.
+4. Check whether the browser blocks JavaScript from reading the response.
+
+**Remember**
+- SOP: Browser security rule that restricts cross-origin access.
+- CORS: Mechanism that allows servers to relax certain SOP restrictions.
+- Same Origin: Same protocol + domain + port.
+
+**Important:** SOP does not prevent all cross-origin requests. It primarily restricts how one origin can access another origin's resources and responses.
 
 ---
 
-## 9. CORS and preflight requests
+## 4. CORS and preflight requests
 
 ### 1. Simple explanation
 
