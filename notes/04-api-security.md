@@ -15,8 +15,6 @@
 - [11. API security testing](#11-api-security-testing)
 - [Beginner self-check](#beginner-self-check)
 
-An API is a doorway to application data and business actions. A secure API must check identity, permissions, input, resource usage and the safety of connected services.
-
 ## 1. OWASP API Security Top 10
 
 ### 1. Simple explanation
