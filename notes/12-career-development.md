@@ -1,5 +1,15 @@
 # 12 — Certifications and Career Development
 
+## Table of Contents
+
+- [1. Security certifications](#1-security-certifications)
+- [2. Application Security Engineer roles](#2-application-security-engineer-roles)
+- [3. Product Security Engineer roles](#3-product-security-engineer-roles)
+- [4. AI Security Engineer roles](#4-ai-security-engineer-roles)
+- [5. UK cybersecurity job preparation](#5-uk-cybersecurity-job-preparation)
+- [6. Resume and portfolio](#6-resume-and-portfolio)
+- [Career progress checklist](#career-progress-checklist)
+
 This section turns your learning into a realistic job-readiness plan. These are career-planning topics, so “vulnerable code” is not applicable in the same way as a technical vulnerability. The four-part format is adapted to show a weak preparation approach, a better approach and how to measure progress.
 
 ## 1. Security certifications
