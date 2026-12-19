@@ -2,138 +2,27 @@
 
 ## Table of Contents
 
-- [1. Networking basics: client, server, IP address and port](#1-networking-basics-client-server-ip-address-and-port)
-- [2. HTTP requests, responses, headers and methods](#2-http-requests-responses-headers-and-methods)
-- [3. HTTPS and TLS](#3-https-and-tls)
-- [4. DNS](#4-dns)
-- [5. TCP/IP](#5-tcpip)
-- [6. Cookies and sessions](#6-cookies-and-sessions)
-- [7. HttpOnly, Secure and SameSite cookie attributes](#7-httponly-secure-and-samesite-cookie-attributes)
-- [8. Same-Origin Policy (SOP)](#8-same-origin-policy-sop)
-- [9. CORS and preflight requests](#9-cors-and-preflight-requests)
-- [10. Input validation](#10-input-validation)
-- [11. Output encoding](#11-output-encoding)
+- [1. HTTPS and TLS](#1-https-and-tls)
+- [2. Sessions](#2-sessions)
+- [3. HttpOnly, Secure and SameSite cookie attributes](#3-httponly-secure-and-samesite-cookie-attributes)
+- [4. Same-Origin Policy (SOP)](#4-same-origin-policy-sop)
+- [5. CORS and preflight requests](#5-cors-and-preflight-requests)
+- [6. Input validation](#6-input-validation)
+- [7. Output encoding](#7-output-encoding)
 - [Beginner self-check](#beginner-self-check)
 - [Quick revision](#quick-revision)
 
-## 1. Networking basics: client, server, IP address and port
+
+## 1. HTTPS and TLS
 
 ### 1. Simple explanation
 
-A **client** asks for something. A **server** receives the request and sends a response. Your browser is usually the client; a website's computer is the server.
+HTTPS is the secure version of HTTP. It protects communication between your browser and a server.
 
-An IP address identifies a device on a network. A port identifies a service running on that device. For example, HTTPS commonly uses port 443.
-
-Analogy: an IP address is a building address; a port is the apartment or office number.
-
-### 2. Vulnerable code or configuration
-
-A common mistake is exposing a development service to every network interface when it only needs to be available on your own computer.
-
-```javascript
-// Development server listens on every network interface.
-// Do not do this unless you intentionally need network access.
-server.listen(3000, "0.0.0.0");
-```
-
-### 3. Secure code or configuration
-
-For a local-only exercise, bind to the loopback interface:
-
-```javascript
-server.listen(3000, "127.0.0.1", () => {
-  console.log("Local server: http://127.0.0.1:3000");
-});
-```
-
-In production, use an intentional network design, firewall rules and a reverse proxy. Binding to localhost is not a general production deployment recipe.
-
-### 4. How to test the fix
-
-1. Start the server with the secure example.
-2. Open `http://127.0.0.1:3000` on the same computer.
-3. Confirm it responds locally.
-4. Check the server's listening address with your operating system's network tools.
-5. Confirm it is not listening on all interfaces.
-
-**Expected result:** the exercise server is reachable from the local computer only.
-
----
-
-## 2. HTTP requests, responses, headers and methods
-
-### 1. Simple explanation
-
-HTTP is the set of rules browsers and servers use to exchange messages.
-
-A request commonly contains:
-- A method, such as GET or POST.
-- A path, such as `/api/profile`.
-- Headers, which describe the request.
-- Sometimes a body, which carries data.
-
-The server returns a status code, headers and sometimes a response body.
-
-Common methods:
-- GET: read data.
-- POST: create or submit data.
-- PUT/PATCH: update data.
-- DELETE: delete data.
-
-A status code is not a security control by itself. The server must still authenticate and authorize the request.
-
-### 2. Vulnerable code
-
-This example returns private data without checking who is asking:
-
-```javascript
-app.get("/api/profile", (req, res) => {
-  // Vulnerable: no authentication or authorization check.
-  res.json({ email: "person@example.test", plan: "premium" });
-});
-```
-
-### 3. Secure code
-
-Use authentication middleware and check that the user is allowed to access the requested resource:
-
-```javascript
-app.get("/api/profile", requireLogin, async (req, res) => {
-  // The user ID comes from the verified server-side identity,
-  // not from a user-controlled query parameter.
-  const profile = await findProfileByUserId(req.user.id);
-
-  if (!profile) {
-    return res.sendStatus(404);
-  }
-
-  res.json(profile);
-});
-```
-
-`requireLogin` and `findProfileByUserId` represent application functions that must be implemented correctly. Authentication alone does not replace authorization.
-
-### 4. How to test the fix
-
-1. Start the API locally.
-2. Send GET `/api/profile` without a login.
-3. Expect `401 Unauthorized` (or your documented unauthenticated response).
-4. Sign in as a test user and send the request again.
-5. Expect only that test user's profile.
-6. Try another user's identifier if the route accepts one; expect access to be denied.
-
----
-
-## 3. HTTPS and TLS
-
-### 1. Simple explanation
-
-HTTP sends messages between a browser and a server. HTTPS is HTTP protected by TLS.
-
-TLS helps provide:
-- **Confidentiality:** network observers cannot normally read the encrypted traffic.
-- **Integrity:** changes to traffic in transit can be detected.
-- **Server authentication:** the browser checks the server's certificate and hostname.
+TLS provides three important protections:
+- **Encryption:** Prevents attackers from reading data.
+- **Integrity:** Prevents attackers from secretly modifying data.
+- **Authentication:** Helps verify that you are communicating with the correct server.
 
 TLS does not fix insecure application logic, XSS, weak passwords or broken permissions.
 
@@ -161,112 +50,18 @@ await fetch("https://example.test/api/login", {
 });
 ```
 
-For an Express server behind a trusted HTTPS reverse proxy, configure HTTPS at the proxy and configure Express proxy trust narrowly for the actual deployment. Do not blindly trust arbitrary forwarded headers.
-
 ### 4. How to test the fix
 
 1. Run the app using a local HTTPS development certificate or a trusted test environment.
-2. Open the HTTPS address in the browser.
-3. Inspect the browser security panel or network panel.
-4. Confirm the connection uses TLS and the certificate matches the hostname.
-5. Confirm HTTP is redirected to HTTPS in the deployed environment.
-6. Confirm cookies containing session identifiers use the Secure attribute.
+2. Confirm the connection uses TLS and the certificate matches the hostname.
+3. Confirm HTTP is redirected to HTTPS in the deployed environment.
+4. Confirm cookies containing session identifiers use the Secure attribute.
 
 **Expected result:** the browser shows a valid HTTPS connection. Do not treat a browser warning or a self-signed untrusted certificate as a successful production test.
 
 ---
 
-## 4. DNS
-
-### 1. Simple explanation
-
-DNS translates a human-friendly name such as `example.com` into an IP address that computers can use.
-
-Think of DNS like a contacts list: you remember a name, and the contacts list helps find the number.
-
-DNS is important for security because a user must reach the intended service, not an impostor.
-
-### 2. Vulnerable code or configuration
-
-A dangerous application pattern is trusting a hostname supplied by a user without checking where it resolves. This becomes especially important when the server fetches URLs; see the SSRF notes in [Web Application Security](02-web-application-security.md#server-side-request-forgery-ssrf).
-
-```javascript
-// Unsafe design: blindly trusting a user-provided hostname.
-const hostname = req.query.host;
-const result = await lookup(hostname);
-```
-
-### 3. Secure code or configuration
-
-For an application feature that only needs to contact known services, use a fixed allowlist rather than accepting arbitrary hostnames:
-
-```javascript
-const ALLOWED_HOSTS = new Set([
-  "status.example.test",
-  "docs.example.test"
-]);
-
-function isAllowedHost(hostname) {
-  return ALLOWED_HOSTS.has(hostname.toLowerCase());
-}
-```
-
-This is a hostname policy example, not a complete SSRF defence. A server-side fetcher must also validate resolved IP addresses, block private and link-local ranges, handle redirects safely and defend against DNS rebinding.
-
-### 4. How to test the fix
-
-1. Test with `status.example.test`; expect it to pass the allowlist check.
-2. Test with `attacker.example`; expect it to be rejected.
-3. Test uppercase letters and a trailing dot to confirm your normalization policy is intentional.
-4. For an actual server-side fetch feature, test redirects and DNS resolution in a controlled lab.
-
----
-
-## 5. TCP/IP
-
-### 1. Simple explanation
-
-TCP/IP is a family of network protocols that helps data travel between devices.
-
-- IP helps route packets to a destination.
-- TCP provides an ordered, reliable byte stream between endpoints.
-- Applications such as HTTP use these network services.
-
-You do not need to memorize every packet field at the beginning. Understand what each layer is responsible for.
-
-### 2. Vulnerable code or configuration
-
-A common mistake is assuming that a service is safe just because it is reachable only through a network connection or a non-standard port.
-
-```javascript
-// Insecure assumption:
-// "The admin service uses port 9000, so it is protected."
-server.listen(9000);
-```
-
-A port number is not authentication.
-
-### 3. Secure code or configuration
-
-Protect the service with authentication, authorization and network restrictions. For a local exercise:
-
-```javascript
-server.listen(9000, "127.0.0.1");
-```
-
-For deployed systems, use firewall/security-group rules and application-level access checks. Never rely on an obscure port as the only protection.
-
-### 4. How to test the fix
-
-1. Confirm the service works from the intended host.
-2. Check the listening interface and firewall rules.
-3. Try accessing the service from a machine or network that should not have access.
-4. Confirm the connection is blocked.
-5. Test that an allowed user still has to authenticate.
-
----
-
-## 6. Cookies and sessions
+## 2. Sessions
 
 ### 1. Simple explanation
 
@@ -319,7 +114,7 @@ The `__Host-` prefix requires Secure, Path=/ and no Domain attribute in supporti
 
 ---
 
-## 7. HttpOnly, Secure and SameSite cookie attributes
+## 3. HttpOnly, Secure and SameSite cookie attributes
 
 ### 1. Simple explanation
 
