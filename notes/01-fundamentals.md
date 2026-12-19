@@ -87,6 +87,19 @@ res.cookie("session_id", sessionId);
 
 Without suitable attributes, the cookie may be exposed to risks such as JavaScript access or transmission over an unencrypted connection.
 
+```javascript
+res.cookie("sessionId", "abc123", {
+  httpOnly: false,
+  secure: false,
+  sameSite: "none"
+});
+```
+
+**Why is this risky?**
+- ***httpOnly:*** false – JavaScript can read the cookie.
+- ***secure:*** false – Cookie can be sent over HTTP.
+- ***sameSite:*** "none" – Allows cross-site cookie sending. Without Secure, modern browsers may reject it.
+  
 ### 3. Secure code
 
 A typical production cookie configuration is:
@@ -101,17 +114,47 @@ res.cookie("__Host-session", sessionId, {
 });
 ```
 
-The `__Host-` prefix requires Secure, Path=/ and no Domain attribute in supporting browsers. Use HTTPS. Rotate the session ID after login or privilege changes, expire sessions, and invalidate them on logout. Configure your session library to use a secure server-side store; do not use Express's default MemoryStore in production.
+**Why is this safer?**
+- ***httpOnly:*** true – JavaScript cannot access the cookie.
+- ***secure:*** true – Cookie is sent only over HTTPS.
+- ***sameSite:*** strict – Cookie is generally not sent with cross-site requests.
 
 ### 4. How to test the fix
 
-1. Sign in to a local HTTPS test application.
-2. Open browser developer tools and inspect the session cookie.
-3. Confirm HttpOnly, Secure, SameSite and Path attributes.
-4. Run `document.cookie` in the page console; the HttpOnly session cookie should not appear.
-5. Make an authenticated request; the browser should still send the cookie automatically.
-6. Log out and retry the request; the old session should no longer work.
+**Test 1:**
+1. Open browser developer tools
+2. Open your website.
+3. Press F12.
+4. Go to Application → Storage → Cookies.
+5. Select your website.
 
+<img width="982" height="309" alt="image" src="https://github.com/user-attachments/assets/650069d2-22b3-4623-8716-b335caf32dbc" />
+
+**Test 2:** Check HttpOnly using JavaScript
+
+Open browser Console:
+
+```javascript
+document.cookie
+```
+
+Expected: sessionId should not appear in the result.
+
+**Test 3:** Check Secure and SameSite
+
+In the browser's Application → Cookies section, verify:
+- Secure is enabled.
+- SameSite is Strict or Lax, according to your application requirements.
+
+**Test 4:** Check server response
+
+```javascript
+curl -I https://example.com
+```
+
+```javascript
+Set-Cookie: sessionId=abc123; HttpOnly; Secure; SameSite=Strict
+```
 ---
 
 ## 3. HttpOnly, Secure and SameSite cookie attributes
@@ -157,7 +200,7 @@ Choose SameSite deliberately. `Strict`, `Lax` and `None` have different effects.
 
 ---
 
-## 8. Same-Origin Policy (SOP)
+## 4. Same-Origin Policy (SOP)
 
 ### 1. Simple explanation
 
