@@ -11,8 +11,6 @@
 - [7. Logging and monitoring](#7-logging-and-monitoring)
 - [Beginner self-check](#beginner-self-check)
 
-Backend security focuses on the code and services that process requests, store data and communicate with other systems. These examples use Node.js and Express.
-
 ## 1. Node.js security
 
 ### 1. Simple explanation
