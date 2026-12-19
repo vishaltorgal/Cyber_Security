@@ -1,5 +1,16 @@
 # 07 — Application Security Tools
 
+## Table of Contents
+
+- [1. Burp Suite](#1-burp-suite)
+- [2. OWASP ZAP](#2-owasp-zap)
+- [3. Postman](#3-postman)
+- [4. Semgrep](#4-semgrep)
+- [5. SonarQube](#5-sonarqube)
+- [6. Nmap](#6-nmap)
+- [7. GitHub Advanced Security](#7-github-advanced-security)
+- [Beginner self-check](#beginner-self-check)
+
 Tools help you find issues. They do not decide by themselves whether an application is secure. Always confirm findings, understand the impact and retest after fixes.
 
 ## 1. Burp Suite
