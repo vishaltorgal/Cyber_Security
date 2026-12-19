@@ -2,6 +2,16 @@
 
 These notes are written for a developer who is new to security. JavaScript is the main teaching language, with browser, React, Node.js and Express examples where appropriate.
 
+## Table of Contents
+
+- [The four-part format](#the-four-part-format)
+- [Notes](#notes)
+- [Complete roadmap](#complete-roadmap)
+- [Versioned security references](#versioned-security-references)
+- [Safety and testing](#safety-and-testing)
+
+---
+
 ## The four-part format
 
 Every topic contains:
