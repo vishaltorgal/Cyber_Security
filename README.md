@@ -872,3 +872,15 @@ Now the database treats user input as data, not SQL commands.
 
 
 ## CSRF
+
+
+---
+
+# Beginner-Friendly Study Notes
+
+The detailed beginner notes are now organized into separate Markdown files. Each topic uses four parts: simple explanation, vulnerable example, secure example, and instructions to test the fix.
+
+**[Open the Study Notes](notes/README.md)**
+
+- [01 — Cybersecurity Fundamentals](notes/01-fundamentals.md)
+- [02 — Web Application Security](notes/02-web-application-security.md)
