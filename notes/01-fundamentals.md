@@ -225,7 +225,7 @@ app.use(cors({
 - Authorization.
 - Input validation.
 - Proper CSRF protection when using cookie-based authentication.
-- 
+  
 ### 4. How to test the fix
 
 **Test 1:** Send request from your trusted origin
