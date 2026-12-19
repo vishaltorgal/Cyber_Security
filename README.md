@@ -1,6 +1,6 @@
 # Cybersecurity Learning Roadmap (2026–2027)
 
-A beginner-friendly, developer-focused cybersecurity study plan. The notes use simple explanations and practical JavaScript, React, Node.js, and API examples to help a frontend developer build skills toward Application Security, Product Security, and AI Security roles.
+A beginner-friendly, developer-focused cybersecurity study plan. JavaScript is the main teaching language, with practical browser, React, Node.js, API, cloud, and AI security examples.
 
 ## Table of Contents
 
@@ -154,22 +154,14 @@ A beginner-friendly, developer-focused cybersecurity study plan. The notes use s
 
 ## How to use this repository
 
-Start with the notes in order. Each topic aims to explain the concept, show a clearly labelled vulnerable example, provide a safer approach, and give local steps to test the improvement.
+Use the table of contents above to jump directly to a specific topic, even when it is inside another notes file. Each notes file also has its own section-level table of contents.
 
-The detailed notes and their own section-level tables of contents are in the [notes folder](notes/README.md).
-
-## Recommended study order
-
-- **Start:** networking, HTTP, TLS, cookies, sessions, browser security.
-- **Build core skills:** XSS, CSRF, injection, authentication, authorization, and API security.
-- **Apply security at work:** secure coding, code review, threat modeling, CI/CD, and security tools.
-- **Specialize:** cloud security and AI application security.
-- **Demonstrate skills:** complete the hands-on projects and prepare to explain your security decisions.
+Start with cybersecurity fundamentals, then work through web security, authentication, and API security. Continue into secure development, tools, cloud security, and AI security. Finish with the hands-on projects and interview preparation.
 
 ## Practice guidelines
 
 - Run intentionally vulnerable examples only on localhost or in an isolated lab you own.
-- Never test a system without explicit permission.
+- Never test systems without explicit permission.
 - Use fake accounts and sample data. Never commit real credentials, API keys, or tokens.
 - Treat examples as learning material, not production-ready drop-in code.
-- A test is passed only after you run it and observe the expected result.
+- Mark a test as passed only after running it and observing the expected result.
