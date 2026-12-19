@@ -13,8 +13,6 @@
 - [9. Security headers and Content Security Policy (CSP)](#9-security-headers-and-content-security-policy-csp)
 - [Beginner self-check](#beginner-self-check)
 
-This section explains common vulnerabilities in web applications. The examples are designed for local learning and use fake data only.
-
 ## 1. Cross-Site Scripting (XSS)
 
 ### 1. Simple explanation
