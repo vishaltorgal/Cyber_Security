@@ -10,7 +10,7 @@ A beginner-friendly, developer-focused cybersecurity study plan. JavaScript is t
   - [3. Same-Origin Policy (SOP)](notes/01-fundamentals.md#3-same-origin-policy-sop)
   - [4. CORS and preflight requests](notes/01-fundamentals.md#4-cors-and-preflight-requests)
   - [5. Input validation](notes/01-fundamentals.md#5-input-validation)
-  - [6. Output encoding]notes/01-fundamentals.md(#6-output-encoding)
+  - [6. Output encoding](notes/01-fundamentals.md#6-output-encoding)
   - [Quick revision](notes/01-fundamentals.md#quick-revision)
 - [02 — Web Application Security](notes/02-web-application-security.md)
   - [1. Cross-Site Scripting (XSS)](notes/02-web-application-security.md#1-cross-site-scripting-xss)
