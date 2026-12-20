@@ -558,6 +558,32 @@ No alert should appear.
    
 ---
 
+## Difference Between SameSite, SOP and CORS
+
+| Feature | SameSite | Same-Origin Policy (SOP) | CORS |
+|---|---|---|---|
+| Full form | SameSite Cookie Attribute | Same-Origin Policy | Cross-Origin Resource Sharing |
+| Purpose | Controls when cookies are sent | Restricts cross-origin access | Allows selected cross-origin access |
+| Protects | Cookies and user sessions | Browser data access | Cross-origin API communication |
+| Main security benefit | Helps prevent CSRF | Prevents unauthorized cross-origin reading | Controls which origins can read responses |
+| Where it works | Cookie settings | Browser security policy | Server response headers and browser |
+| Who enforces it? | Browser | Browser | Browser |
+| Configuration | SameSite=Strict/Lax/None | Browser-enforced rule | Access-Control-Allow-Origin |
+| Example | Controls cookie sending in cross-site requests | Prevents malicious sites from freely reading bank data | Allows trusted frontend to access an API |
+| Related attack | CSRF | Cross-origin data theft | Unauthorized cross-origin data access |
+
+### Easy Way to Remember
+
+- **SameSite:** Controls cookie sending.
+- **SOP:** Restricts cross-origin reading.
+- **CORS:** Allows selected cross-origin reading.
+
+### Important Note
+
+SOP is the browser's default security policy, while CORS is a mechanism that allows servers to relax certain SOP restrictions.
+
+---
+
 ## Quick revision
 
 - HTTPS uses TLS to protect data in transit.
