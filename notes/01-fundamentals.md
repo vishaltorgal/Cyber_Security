@@ -273,13 +273,24 @@ Access-Control-Allow-Origin: https://evil.com
 
 ### 1. Simple explanation
 
-CORS means Cross-Origin Resource Sharing. It is a browser-enforced mechanism that lets an API say which other origins may read its responses.
+**CORS** (Cross-Origin Resource Sharing) is a browser security mechanism that allows a website to access resources from another website when the server explicitly permits it.
 
-For certain cross-origin requests, the browser first sends an **OPTIONS preflight** request. It asks the server whether the real method and headers are allowed.
+***Example***:
+- **Frontend**: https://mywebsite.com
+- **Backend API**: https://api.example.com
+These are different origins. CORS controls whether the frontend's JavaScript can read the API response.
 
-A preflight is commonly triggered by methods such as PUT or DELETE, or by non-simple headers such as `Authorization` or `X-CSRF-Token`.
+### What is a preflight request?
 
-CORS is not authentication, authorization or a complete CSRF defence.
+A preflight request is a browser's permission check sent before certain cross-origin requests.
+
+It uses the HTTP OPTIONS method.
+
+***Example flow:***
+1. Browser wants to send a PUT request.
+2. Browser first sends an OPTIONS request.
+3. Server responds with allowed origins, methods and headers.
+4. If permission is granted, browser sends the actual PUT request.
 
 ### 2. Vulnerable configuration
 
@@ -287,51 +298,94 @@ This allows any website to read responses from the API:
 
 ```javascript
 // Unsafe for a private API.
+const cors = require("cors");
+
 app.use(cors({
   origin: "*",
-  credentials: true
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  allowedHeaders: ["*"]
 }));
 ```
 
-Also, browsers reject wildcard origin when credentialed CORS access is used. Do not solve this by reflecting every Origin header.
+**Why is this risky?**
+- Any website is allowed to read responses through CORS.
+- Sensitive API responses could be exposed if authorization is weak.
+- Unnecessary HTTP methods increase the allowed attack surface.
+
+**Remember**: CORS is not authentication. It does not stop attackers from calling your API using tools like Postman or curl.
+
 
 ### 3. Secure code
 
-For an API that should be read by one known frontend origin:
+Allow only your trusted frontend.
 
 ```javascript
-import cors from "cors";
+const cors = require("cors");
 
-const allowedOrigins = new Set([
-  "https://app.example.test"
-]);
+const corsOptions = {
+  origin: "https://mywebsite.com",
+  methods: ["GET", "POST"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true
+};
 
-app.use(cors({
-  origin(origin, callback) {
-    // Requests without an Origin header are not browser CORS requests.
-    // Decide separately whether non-browser clients are allowed.
-    if (!origin || allowedOrigins.has(origin)) {
-      return callback(null, true);
-    }
-
-    return callback(new Error("Origin not allowed"));
-  },
-  credentials: true,
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-  allowedHeaders: ["Content-Type", "X-CSRF-Token", "Authorization"]
-}));
+app.use(cors(corsOptions));
 ```
 
-Use exact trusted origins. Configure credentials only when cookie-based cross-origin requests are required. The server must still authenticate and authorize every sensitive operation.
+**Why is this safer?**
+- Only the trusted frontend origin is allowed.
+- Only required HTTP methods are permitted.
+- Only necessary request headers are allowed.
+- Credentials are allowed with a specific origin instead of *.
 
 ### 4. How to test the fix
 
-1. Start the API and frontend on different local ports.
-2. Send a request from the allowed frontend origin; confirm the response has the expected CORS headers.
-3. Send a request from an untrusted test origin; confirm browser JavaScript cannot read the response.
-4. Send a request that uses `X-CSRF-Token`; inspect the OPTIONS preflight in developer tools.
-5. Confirm the server allows only the required origin, method and headers.
-6. Test API authentication and authorization separately.
+**Test 1:** Check preflight request
+
+Run this command:
+```javascript
+curl -i -X OPTIONS https://api.example.com/users \
+  -H "Origin: https://mywebsite.com" \
+  -H "Access-Control-Request-Method: POST" \
+  -H "Access-Control-Request-Headers: content-type,authorization"
+```
+Expected response should contain headers similar to:
+```javascript
+Access-Control-Allow-Origin: https://mywebsite.com
+Access-Control-Allow-Methods: GET,POST
+Access-Control-Allow-Headers: Content-Type,Authorization
+Access-Control-Allow-Credentials: true
+```
+
+**Test 2:** Try an untrusted origin
+
+
+```javascript
+curl -i -X OPTIONS https://api.example.com/users \
+  -H "Origin: https://evil.com" \
+  -H "Access-Control-Request-Method: POST"
+```
+
+**Expected:** The response should not grant https://evil.com permission through Access-Control-Allow-Origin.
+
+**Test 3:** Browser testing
+1. Open your frontend.
+2. Press F12 → Network.
+3. Trigger a cross-origin API request.
+4. Look for an OPTIONS request.
+5. Check the response headers.
+6. Confirm the actual request proceeds only when the preflight check succeeds.
+   
+**Note:** curl does not enforce CORS. It lets you inspect the server's response. Browser testing confirms actual CORS enforcement.
+
+
+**Remember**
+
+- **CORS** Controls cross-origin browser access
+- **Preflight**	Browser permission check
+- **OPTIONS**	HTTP method used for preflight
+- **Origin**	Protocol + domain + port
+- **Access-Control-Allow-Origin**	Server header specifying permitted origin
 
 ---
 
@@ -339,11 +393,21 @@ Use exact trusted origins. Configure credentials only when cookie-based cross-or
 
 ### 1. Simple explanation
 
-Input validation checks that data has the type, format, size and range the application expects.
+Input validation means checking user input before accepting or processing it.
 
-For example, an age field should contain a reasonable number, not an entire paragraph.
+It ensures users provide data in the expected format, type, length, and range.
 
-Client-side validation improves user experience. Server-side validation is essential because an attacker can bypass the frontend and call the API directly.
+**Example:**
+
+Imagine a registration form asking for age.
+- Valid input: 25
+- Invalid input: -10
+- Invalid input: hello
+- Invalid input: 9999
+
+**Why is it important?**
+
+Without input validation, attackers may submit unexpected or malicious data to exploit your application.
 
 ### 2. Vulnerable code
 
@@ -356,6 +420,12 @@ app.post("/api/age", (req, res) => {
 });
 ```
 
+**Why is this risky?**
+- Accepts unexpected input.
+- Does not check whether age is a number.
+- Does not check whether age is within a reasonable range.
+- Can cause unexpected application behavior.
+  
 ### 3. Secure code
 
 A simple JavaScript check:
@@ -377,7 +447,11 @@ app.post("/api/age", (req, res) => {
 });
 ```
 
-For larger applications, use a schema validation library such as Zod or Joi. Validate on the server, allow only expected fields, set request size limits and reject unexpected data.
+**Why is this safer?**
+- Accepts only numbers.
+- Allows only whole numbers.
+- Rejects ages below 1 or above 120.
+- Rejects invalid input before processing.
 
 ### 4. How to test the fix
 
@@ -386,6 +460,35 @@ For larger applications, use a schema validation library such as Zod or Joi. Val
 3. Send `{ "age": 999 }`; expect HTTP 400.
 4. Send `{ "age": "twenty" }`; expect HTTP 400.
 5. Send a missing age or an unexpected object; expect rejection.
+
+**Test 1:** Valid input
+```javascript
+curl -X POST http://localhost:3000/register \
+-H "Content-Type: application/json" \
+-d '{"age":25}'
+```
+
+**Expected:** 200 OK and registration successful.
+
+**Test 2:** Invalid negative age
+```javascript
+-d '{"age":-10}'
+```
+**Expected:** 400 Bad Request.
+
+**Test 3:** String instead of number
+```javascript
+-d '{"age":"hello"}'
+```
+
+**Expected:** 400 Bad Request.
+
+**Test 4:** Age outside allowed range
+```javascript
+-d '{"age":999}'
+```
+
+**Expected:** 400 Bad Request.
 
 ---
 
