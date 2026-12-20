@@ -389,7 +389,7 @@ curl -i -X OPTIONS https://api.example.com/users \
 
 ---
 
-## 10. Input validation
+## 5. Input validation
 
 ### 1. Simple explanation
 
@@ -492,49 +492,71 @@ curl -X POST http://localhost:3000/register \
 
 ---
 
-## 11. Output encoding
+## 6. Output encoding
 
 ### 1. Simple explanation
 
-Output encoding makes data safe for the place where it will be displayed.
+**Output encoding** means converting special characters into a safe format before displaying user input on a webpage.
 
-For example, a comment should normally appear as text. It should not become HTML or JavaScript that the browser executes.
-
-The correct encoding depends on the context: HTML text, HTML attribute, JavaScript, CSS and URL contexts are different. Do not try to solve every context with one generic escape function.
+It helps prevent Cross-Site Scripting (XSS) attacks.
 
 ### 2. Vulnerable code
 
 ```javascript
-// Unsafe: inserts untrusted text as HTML.
-document.querySelector("#message").innerHTML = userComment;
+const comment = "<script>alert('Hacked!')</script>";
+document.getElementById("comment").innerHTML = comment;
 ```
-
+**Why is this risky?**
+- innerHTML treats the input as HTML.
+- The browser may execute injected JavaScript.
+- An attacker could exploit this to perform XSS attacks.
+  
 ### 3. Secure code
 
 For plain text, use `textContent`:
 
 ```javascript
-document.querySelector("#message").textContent = userComment;
+const comment = "<script>alert('Hacked!')</script>";
+document.getElementById("comment").textContent = comment;
 ```
 
-In React, normal JSX text rendering also escapes values:
-
-```jsx
-function Message({ userComment }) {
-  return <p>{userComment}</p>;
-}
-```
-
-If rich HTML is a real requirement, sanitize it with a maintained HTML sanitizer such as DOMPurify and use a suitable Content Security Policy as an additional layer.
+**Why is this safer?**
+- textContent treats the input as plain text.
+- HTML tags are displayed instead of executed.
+- JavaScript is not executed.
 
 ### 4. How to test the fix
 
-1. Set the test comment to `<img src=x onerror=alert(1)>`.
-2. Render it using the vulnerable `innerHTML` example in an isolated local page.
-3. Observe that the unsafe example can execute the event handler.
-4. Render the same text using `textContent` or normal React JSX.
-5. Confirm the input appears literally as text and no alert runs.
+**Test 1:** Create a test comment
 
+```javascript
+const comment = "<script>alert('XSS')</script>";
+```
+
+**Test 2: **Test vulnerable code
+
+```javascript
+element.innerHTML = comment;
+```
+**Expected:** The JavaScript alert executes in a vulnerable test page.
+
+**Test 3:** Test secure code
+
+```javascript
+element.textContent = comment;
+```
+**Expected:** The browser displays:
+
+```javascript
+<script>alert('XSS')</script>
+```
+No alert should appear.
+
+**Test 4:** Inspect the browser
+1. Open Developer Tools.
+2. Inspect the comment element.
+3. Check whether the input appears as text or as an actual HTML element.
+   
 ---
 
 ## Beginner self-check
