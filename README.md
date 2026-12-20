@@ -5,7 +5,7 @@ A beginner-friendly, developer-focused cybersecurity study plan. JavaScript is t
 ## Table of Contents
 
 - [01 — Cybersecurity Fundamentals](notes/01-fundamentals.md)
-  - [1. HTTPS and TLS](#1-https-and-tls)
+  - [1. HTTPS and TLS](notes/01-fundamentals.md#1-https-and-tls)
   - [2. Sessions, HttpOnly, Secure and SameSite cookie attributes](#2-sessions-httponly-secure-and-samesite-cookie-attributes)
   - [3. Same-Origin Policy (SOP)](#3-same-origin-policy-sop)
   - [4. CORS and preflight requests](#4-cors-and-preflight-requests)
