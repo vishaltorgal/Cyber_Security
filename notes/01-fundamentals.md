@@ -8,7 +8,6 @@
 - [4. CORS and preflight requests](#4-cors-and-preflight-requests)
 - [5. Input validation](#5-input-validation)
 - [6. Output encoding](#6-output-encoding)
-- [Beginner self-check](#beginner-self-check)
 - [Quick revision](#quick-revision)
 
 
@@ -558,19 +557,6 @@ No alert should appear.
 3. Check whether the input appears as text or as an actual HTML element.
    
 ---
-
-## Beginner self-check
-
-Try to answer these without looking:
-
-1. What is the difference between an IP address and a port?
-2. What does TLS protect, and what does it not protect?
-3. What does HttpOnly do? Is it encryption?
-4. Can a browser send an HttpOnly cookie without JavaScript reading it?
-5. Does SOP block every cross-origin request?
-6. What is the purpose of a CORS preflight?
-7. Why must input validation happen on the server?
-8. Why is `textContent` safer than assigning untrusted input to `innerHTML`?
 
 ## Quick revision
 
