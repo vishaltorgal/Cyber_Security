@@ -311,3 +311,139 @@ Use the token received from /csrf-token.
 **Important**: CSRF and XSS are different:
 - **CSRF**: Tricks a browser into sending an unwanted authenticated request.
 - **XSS**: Injects malicious JavaScript into a website.
+
+
+## 3. SQL and NoSQL injection
+
+Both are security attacks where an attacker manipulates user input to change how a database query behaves.
+
+The main difference is the type of database.
+- **SQL Injection:** Targets SQL databases such as MySQL and PostgreSQL.
+- **NoSQL Injection:** Targets NoSQL databases such as MongoDB.
+
+## SQL Injection
+**Simple explanation**
+SQL Injection happens when an application directly inserts user input into an SQL query without proper protection.
+
+**Example:**
+
+Imagine a login form asking for a username and password.
+
+**Vulnerable code:**
+
+```sql
+const query = `
+  SELECT * FROM users
+  WHERE username = '${username}'
+  AND password = '${password}'
+`;
+
+db.query(query);
+```
+An attacker enters this as the username:
+```sql
+' OR '1'='1' --
+```
+
+This can manipulate the SQL query so its condition becomes true, potentially bypassing login checks.
+
+
+### Secure code
+Use parameterized queries instead of directly inserting user input.
+```sql
+const query = `
+  SELECT * FROM users
+  WHERE username = ?
+  AND password = ?
+`;
+
+db.query(query, [username, password]);
+```
+
+**Why is this safer?**
+- User input is treated as data, not SQL commands.
+- Attackers cannot easily change the query structure.
+- It helps prevent SQL injection.
+
+For real login systems, also store passwords using secure password hashing and verify the submitted password against the hash.
+
+## NoSQL Injection
+
+NoSQL Injection happens when an attacker manipulates input to change a NoSQL database query.
+
+**Example**: MongoDB login application.
+
+Vulnerable code:
+```javascript
+app.post("/login", async (req, res) => {
+  const user = await db.collection("users").findOne({
+    username: req.body.username,
+    password: req.body.password
+  });
+
+  res.send(user ? "Login successful" : "Invalid login");
+});
+```
+An attacker may send this JSON instead of a normal password:
+
+```javascript
+{
+  "username": "admin",
+  "password": {
+    "$ne": null
+  }
+}
+```
+
+$ne means not equal in MongoDB.
+
+If the application accepts this object as a query condition, it may match a user whose password is not null.
+Secure code
+Validate input types and accept only expected values.
+
+```javascript
+app.post("/login", async (req, res) => {
+  const { username, password } = req.body;
+
+  if (
+    typeof username !== "string" ||
+    typeof password !== "string"
+  ) {
+    return res.status(400).send("Invalid input");
+  }
+
+  const user = await db.collection("users").findOne({
+    username: username,
+    password: password
+  });
+
+  res.send(user ? "Login successful" : "Invalid login");
+});
+```
+
+**Why is this safer?**
+- Rejects objects where a string is expected.
+- Prevents users from injecting MongoDB operators such as $ne.
+- Accepts only expected input types.
+  
+For production, use password hashing and compare passwords securely rather than storing plain-text passwords.
+
+
+## SQL Injection vs NoSQL Injection
+
+| Feature | SQL Injection | NoSQL Injection |
+|---|---|---|
+| Database | MySQL, PostgreSQL | MongoDB |
+| Query language | SQL | Database-specific query format |
+| Attack method | Manipulating SQL statements | Manipulating query objects or operators |
+| Example | `' OR '1'='1' --` | `{"$ne":null}` |
+| Common vulnerability | String concatenation in SQL queries | Unvalidated query objects |
+| Prevention | Parameterized queries | Input validation and safe query construction |
+| Testing | Try SQL injection payloads | Try NoSQL operator injection payloads |
+
+### Easy Way to Remember
+
+- SQL Injection → Attacks SQL queries.
+- NoSQL Injection → Attacks NoSQL queries.
+- SQL Prevention → Parameterized queries.
+- NoSQL Prevention → Validate input types and construct safe queries.
